@@ -27,6 +27,7 @@ const CATEGORIES = [
 const WORKFLOW_STATUSES = ['New', 'Acknowledged', 'In Progress', 'Resolved'];
 
 const ui = {
+  embed: new URLSearchParams(window.location.search).get('embed') === '1',
   tab: 'overview',
   visitorSubTab: 'dashboard',
   canteenSubTab: 'kiosk',
@@ -1410,7 +1411,17 @@ function render() {
 
   root.innerHTML = `
     <div class="app-shell">
-      <header class="top-nav">
+      ${
+        ui.embed
+          ? `<div class="embed-bar">
+              <div class="embed-tabs">
+                <button type="button" class="primary-tab ${ui.tab === 'overview' ? 'active' : ''}" data-action="nav-tab" data-tab="overview">Overview</button>
+                <button type="button" class="primary-tab ${ui.tab === 'visitor' ? 'active' : ''}" data-action="nav-tab" data-tab="visitor">Project 1: Visitor &amp; Manpower</button>
+                <button type="button" class="primary-tab ${ui.tab === 'canteen' ? 'active' : ''}" data-action="nav-tab" data-tab="canteen">Project 2: Canteen Kiosk</button>
+              </div>
+              <span class="pill ${ui.backendMode === 'edge-d1' ? 'pill-green' : 'pill-blue'}">☁️ ${ui.backendMode === 'edge-d1' ? 'Cloudflare D1' : 'Local Demo'}</span>
+            </div>`
+          : `<header class="top-nav">
         <div class="top-nav-inner">
           <div class="brand-block">
             <div class="brand-mark">PS</div>
@@ -1434,14 +1445,19 @@ function render() {
             <button type="button" class="btn btn-ghost btn-xs" data-action="reset-demo">↺ Reset Demo</button>
           </div>
         </div>
-      </header>
+      </header>`
+      }
       <main class="main-container">${content}</main>
-      <footer class="app-footer">
+      ${
+        ui.embed
+          ? ''
+          : `<footer class="app-footer">
         <div class="footer-inner">
           <span>🛡️ Built for client evaluation by <strong>PS DigiLabs (www.psdigilabs.in)</strong></span>
           <span class="muted-xs">Cloudflare Workers + D1 Free Tier • Mobile Guard &amp; Canteen Kiosk Prototypes</span>
         </div>
-      </footer>
+      </footer>`
+      }
     </div>
   `;
 

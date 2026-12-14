@@ -98,6 +98,27 @@ code {
   border-bottom: 1px solid rgba(148, 163, 184, 0.18);
 }
 
+.embed-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.embed-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .top-nav-inner {
   max-width: 1320px;
   margin: 0 auto;

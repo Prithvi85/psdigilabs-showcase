@@ -510,6 +510,8 @@ export default {
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-cache',
+          'Content-Security-Policy':
+            "frame-ancestors 'self' https://www.psdigilabs.in https://psdigilabs.in",
         },
       });
     } catch (err) {

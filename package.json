@@ -1,0 +1,11 @@
+{
+  "name": "psdigilabs-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "build": "node -e \"console.log('Worker assets ready')\"",
+    "deploy": "npx wrangler deploy"
+  }
+}
